@@ -1,5 +1,5 @@
 (function () {
-  const tabs = ["home", "projects", "experience", "skills"];
+  const tabs = ["home", "projects", "experience", "skills", "facts"];
   const views = document.querySelectorAll("[data-page]");
   const tabLinks = document.querySelectorAll("[data-tab]");
 
@@ -31,6 +31,25 @@
 
   window.addEventListener("hashchange", applyHash);
   applyHash();
+
+  document.querySelectorAll("[data-optional-image]").forEach((img) => {
+    const base = img.getAttribute("src").replace(/\.(jpe?g|png|webp)$/i, "");
+    const exts = [".jpg", ".jpeg", ".png", ".webp"];
+    let attempt = 0;
+    const reveal = () => {
+      const frame = img.closest("figure");
+      if (!frame) return;
+      frame.classList.add("is-ready");
+      frame.closest(".home-top, li")?.classList.add("has-photo");
+    };
+    img.addEventListener("load", reveal);
+    img.addEventListener("error", () => {
+      attempt += 1;
+      if (attempt < exts.length) img.src = base + exts[attempt];
+      else img.closest("figure")?.remove();
+    });
+    if (img.complete && img.naturalWidth > 0) reveal();
+  });
 
   const phone = document.querySelector("[data-phone]");
   if (phone) {
