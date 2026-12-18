@@ -92,11 +92,17 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 
-.nav a { text-decoration: none; }
+.nav a {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size 0.35s ease;
+}
 .nav a:hover,
 .nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  background-size: 100% 1px;
 }
 
 .page {
@@ -116,6 +122,7 @@ a { color: inherit; }
 .fact-photo {
   display: none;
   margin: 0;
+  overflow: hidden;
 }
 
 .portrait.is-ready,
@@ -127,6 +134,7 @@ a { color: inherit; }
   width: auto;
   height: auto;
   background: #e7e1d6;
+  transition: transform 0.7s ease;
 }
 
 .portrait.is-ready { margin: clamp(1.5rem, 4cqi, 2.25rem) 0; }
@@ -152,6 +160,12 @@ a { color: inherit; }
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
+  transition: transform 0.7s ease;
+}
+
+.portrait:hover img,
+.fact-list li:hover .fact-photo img {
+  transform: scale(1.03);
 }
 
 .fact-photo img {
@@ -309,6 +323,12 @@ li + li { margin-top: 0.35rem; }
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.02em;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.stack li:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
 }
 
 .links { margin-top: 1.4rem; }
@@ -634,11 +654,13 @@ li + li { margin-top: 0.35rem; }
   background: var(--white);
   color: var(--ink);
   text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .contact-row a:hover,
 .contact-row a:focus-visible {
   border-color: var(--ink);
+  transform: translateY(-3px);
 }
 
 .contact-row svg {
@@ -810,7 +832,33 @@ li + li { margin-top: 0.35rem; }
   }
 }
 
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js .reveal.is-in {
+  animation: rise-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bar span { transition: none; }
+  .bar span,
+  .nav a,
+  .stack li,
+  .contact-row a,
+  .portrait img,
+  .fact-photo img { transition: none; }
+  .js .reveal,
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
