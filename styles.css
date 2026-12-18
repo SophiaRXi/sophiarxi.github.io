@@ -832,6 +832,35 @@ li + li { margin-top: 0.35rem; }
   }
 }
 
+.wave {
+  display: inline-block;
+  transform-origin: 70% 80%;
+}
+
+.js .wave {
+  animation: wave-hello 1.4s ease-in-out 0.7s 1 both;
+}
+
+.js .wave.settled {
+  animation: none;
+}
+
+#home h1:hover .wave,
+#home h1:focus-within .wave {
+  animation: wave-hello 1.15s ease-in-out;
+}
+
+@keyframes wave-hello {
+  0% { transform: rotate(0deg); }
+  12% { transform: rotate(18deg); }
+  24% { transform: rotate(-10deg); }
+  36% { transform: rotate(18deg); }
+  48% { transform: rotate(-8deg); }
+  60% { transform: rotate(16deg); }
+  78% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
@@ -856,7 +885,10 @@ li + li { margin-top: 0.35rem; }
   .portrait img,
   .fact-photo img { transition: none; }
   .js .reveal,
-  .js .reveal.is-in {
+  .js .reveal.is-in,
+  .js .wave,
+  #home h1:hover .wave,
+  #home h1:focus-within .wave {
     opacity: 1;
     transform: none;
     animation: none;

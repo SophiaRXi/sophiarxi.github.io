@@ -53,6 +53,10 @@
 
   if (!reduceMotion) {
     document.documentElement.classList.add("js");
+    const wave = document.querySelector(".wave");
+    wave?.addEventListener("animationend", (event) => {
+      if (event.animationName === "wave-hello") wave.classList.add("settled");
+    });
     revealNodes.forEach((el) => el.classList.add("reveal"));
     markVisible();
     window.addEventListener("scroll", markVisible, { passive: true });
